@@ -66,7 +66,7 @@ The role accepts 30 to 600 seconds. This chip's limit is 613.
 
 `These settings have no effect if a hardware watchdog is not available`, says systemd's manual: a drop-in alone can
 look right and do nothing. After applying it the role reads `/sys/class/watchdog/watchdog0/state` and fails if it is
-not `active`. A host without the device gets a note instead, because an agents-only virtual machine is a supported
+not `active`, or, with the setting at `0`, not `inactive`. A host without the device gets a note instead, because an agents-only virtual machine is a supported
 host (AC-SKY-PROFILE).
 
 ### 4. Show unplanned ends with `last -x`

@@ -38,7 +38,8 @@ SHALL NOT reboot the machine or restart the kiosk. [LOCAL] for the check, [HW] f
 
 ### Requirement: Host without a watchdog
 On a host without a hardware watchdog the run SHALL succeed and SHALL say that the host will not recover from a hang
-by itself. On a host with one the run SHALL fail if the watchdog is not active after the setting was applied. [HW]
+by itself. On a host with one the run SHALL fail if, after the setting was applied, the watchdog is not active
+although a time is set, or still active although it is turned off. [HW]
 
 #### Scenario: Virtual machine
 - **WHEN** the playbook runs on a host that has no watchdog device

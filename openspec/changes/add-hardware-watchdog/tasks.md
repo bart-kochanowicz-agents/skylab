@@ -6,7 +6,7 @@ One pull request for groups 1 and 2. Every step on the client starts with a dry 
 
 - [ ] 1.1 Add `base_watchdog_sec: 120` to the role defaults, with a check in `tasks/validate.yml` for `0` or 30 to 600 (decision 2). Verify in `ansible/tests/render-platform.yml` that 5, 601 and text are refused, and that 0 and the default pass
 - [ ] 1.2 Add the systemd drop-in and a handler that reloads systemd (decision 1). Verify in the render test that it holds the configured time, and `off` for 0
-- [ ] 1.3 Read the state of the watchdog after the handler ran: fail if a device exists and is not active, print the note if there is none (decision 3). Verify that these tasks report no change and are skipped in a dry run
+- [ ] 1.3 Read the state of the watchdog after the handler ran: fail if a device exists and its state does not match the setting (`active` for a time, `inactive` for 0), print the note if there is none (decision 3). Verify both mismatches in the render test, and that these tasks report no change and are skipped in a dry run
 - [ ] 1.4 Add `wtmpdb` to the base packages and the login message (decision 4). Verify with an offline test, called by `scripts/validate.sh`, that a stand-in for `last` with a crash produces the message, and that a planned reboot, a first boot and a missing `last` do not
 - [ ] 1.5 Correct "nothing reboots by itself" in the message about updates and in `docs/agent-host.md`. Verify that `git grep` finds no other place
 
@@ -19,7 +19,8 @@ One pull request for groups 1 and 2. Every step on the client starts with a dry 
 ## 3. On the client [HW]
 
 - [ ] 3.1 Dry run with `--diff`, then `--tags base`, then a full run. Verify that the watchdog is active with 120 seconds, that the kiosk, the console and T3 Code did not restart, and `changed=0 failed=0` on the last run (AC-ANSIBLE-IDEMPOTENT)
-- [ ] 3.2 Reboot normally. Verify that SSH, the console, T3 Code and the agents' network rules are back, that the watchdog is active, and that the login says nothing about an unplanned end
+- [ ] 3.2 Set `base_watchdog_sec: 0` for one run with `--tags base`, then remove it again. Verify that both runs succeed, and that the watchdog is inactive after the first and active after the second, without a reboot
+- [ ] 3.3 Reboot normally. Verify that SSH, the console, T3 Code and the agents' network rules are back, that the watchdog is active, and that the login says nothing about an unplanned end
 
 ## 4. With someone at home [HW]
 
